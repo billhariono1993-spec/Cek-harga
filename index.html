@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apotek Ksatria</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0ea5e9"/>
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="header">
+    <img src="icons/icon-192.png" alt="Logo">
+    <div>
+      <h1>Apotek Ksatria</h1>
+      <div class="small">Kalkulator Harga Jual Obat</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div class="col">
+        <label>Harga Beli (per unit)</label>
+        <input id="hargaBeli" type="number" inputmode="decimal" placeholder="cth: 12500">
+      </div>
+      <div class="col">
+        <label>Jumlah Satuan Barang</label>
+        <input id="jumlah" type="number" inputmode="numeric" placeholder="cth: 10">
+      </div>
+    </div>
+
+    <label>Jenis Obat</label>
+    <div class="radio-group" id="jenisObat">
+      <label class="radio"><input type="radio" name="obat" value="keras" checked> Obat Keras</label>
+      <label class="radio"><input type="radio" name="obat" value="bebas"> Obat Bebas</label>
+    </div>
+
+    <label>Status Pajak</label>
+    <div class="radio-group" id="statusPajak">
+      <label class="radio"><input type="radio" name="pajak" value="sebelum" checked> Sebelum Pajak</label>
+      <label class="radio"><input type="radio" name="pajak" value="sesudah"> Sesudah Pajak</label>
+    </div>
+
+    <button id="hitung">Hitung Harga Jual</button>
+  </div>
+
+  <div class="card">
+    <div class="result" id="hasil">Isi data, lalu tekan "Hitung Harga Jual".</div>
+    <div class="small">Rumus: faktor (keras: 1.24/1.13, bebas: 1.22/1.11), dibulatkan ke Rp 500 terdekat.</div>
+  </div>
+
+  <div class="footer">© Apotek Ksatria</div>
+
+  <script src="app.js"></script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js'));
+  }
+  </script>
+</body>
+</html>
